@@ -285,7 +285,7 @@ body {
   width: 5rem;
   height: 5rem;
   margin-block: auto;
-  background: url('images/right-chevron.svg') no-repeat center / cover;
+  background: url('/images/right-chevron.svg') no-repeat center / cover;
   z-index: 50;
   pointer-events: none;
   animation: blink 2500ms infinite;
