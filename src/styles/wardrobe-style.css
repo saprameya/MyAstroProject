@@ -143,6 +143,15 @@ body {
   }
 }
 
+@keyframes bounce {
+  from{
+    transform: translateY(0);
+  }
+  to{
+    transform: translateY(25px);
+  }
+}
+
 .hero-cta {
   grid-area: 2/2/4/3;
   justify-self: center;
@@ -150,8 +159,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-
   color: var(--accent-font-clr);
+
+  animation: bounce 2000ms infinite;
+
   @media (width <= 1024px) and (max-height: 600px), (orientation: portrait) {
     grid-area: 2/2/3/3;
     justify-self: end;
@@ -264,11 +275,53 @@ body {
   }
 }
 
+
+.card.current:not(:first-of-type):before,
+.card.current:not(:last-of-type):after{
+  position: absolute;
+  content:'';
+  right: 0.5rem;
+  transform: translateX(103%);
+  width: 5rem;
+  height: 5rem;
+  margin-block: auto;
+  background: url('images/right-chevron.svg') no-repeat center / cover;
+  z-index: 50;
+  pointer-events: none;
+  animation: blink 2500ms infinite;
+
+
+  @media (width <= 1024px) and (max-height: 600px), (orientation: portrait) {
+    top: 50%;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+@keyframes blink {
+  from{
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
+}
+
+.card.current:not(:first-of-type):before{
+  left: 0.5rem;
+  transform: translateX(-103%) rotate(180deg);
+  background:  url('images/right-chevron.svg') no-repeat center / cover;
+  animation: blink 2500ms infinite 1000ms;
+
+;
+}
+
 .card-image-wrapper {
   position: relative;
 }
 
 .card-image-wrapper::after {
+  pointer-events: none;
   @media (width <= 1024px) and (max-height: 600px), (orientation: portrait) {
     content: "";
     position: absolute;
@@ -388,7 +441,7 @@ body {
   
   min-height: 20vh;
   z-index: 5;
-
+  pointer-events: none;
   @media (width <= 1024px) and (max-height: 600px), (orientation: portrait) {
     top: calc(100% + 100vh);
     min-height: 5vh;

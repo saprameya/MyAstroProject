@@ -381,6 +381,7 @@ span.current {
 
 .learn-more-text,
 .begin-story {
+  position: relative;
   width: 25ch;
   text-align: left;
   margin: 1rem 0 5rem 0;
@@ -389,18 +390,39 @@ span.current {
   background: hsl(from var(--tagline-font-clr) h s l / 0.3) url("/images/right-arrow-light.png") calc(100% - 0.5rem) / 5ch no-repeat;
   mix-blend-mode: multiply;
   border-radius: 5px;
-  border: transparent;
   box-shadow: 2px 2px 4px var(--tagline-font-clr);
-  outline: transparent;
-  border: 2px solid var(--accent-font-clr);
+  outline: 1px transparent;
+  border: 2px solid var(--highlight-clr);
+  overflow: hidden;
+  z-index: 30;
+ 
+}
+
+.begin-story::before{
+  position: absolute;
+  content:"";
+  inset: 0;
+  background: linear-gradient(to left, transparent 5%, hsl(from var(--highlight-clr) h s l / 0.6), transparent) ;
+  transform: translateX(-100%);
+  pointer-events: none;
 }
 
 .learn-more-text:hover,
 .begin-story:hover {
-  background: hsl(from var(--highlight-clr) h s l / 0.3) url("/images/right-arrow.png") calc(100% - 0.5rem) / 5ch no-repeat;
-  border: 1px solid var(--tagline-font-clr);
+  
   outline: 1px solid var(--highlight-clr);
   color: var(--tagline-font-clr);
+  
+}
+
+.begin-story:hover::before{
+  animation: colorIn 500ms ease-in forwards;
+}
+
+@keyframes colorIn {
+  to{
+    transform: translateX(0);
+  }
 }
 
 .replay-btn {
@@ -443,6 +465,11 @@ span.current {
   z-index: 25;
   display: grid;
   padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.controls > *{
+  pointer-events: auto;
 }
 
 .slide-controls {
