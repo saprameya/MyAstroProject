@@ -310,7 +310,7 @@ body {
 .card.current:not(:first-of-type):before{
   left: 0.5rem;
   transform: translateX(-103%) rotate(180deg);
-  background:  url('images/right-chevron.svg') no-repeat center / cover;
+  background:  url('/images/right-chevron.svg') no-repeat center / cover;
   animation: blink 2500ms infinite 1000ms;
 
 ;
